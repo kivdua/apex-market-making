@@ -1,4 +1,6 @@
-# Results
+# Results of the first evaluation (hybrid version 1)
+
+> A later version fixes the crash failure described here. See [the follow-up on new seeds](results_v2.md). This page is unchanged apart from this note and the update below. To reproduce it, check out commit `c1c24af`.
 
 Thirty unseen seeds, six scenarios, four strategies: 720 sessions, plus 240 with policies from two other training seeds. The configuration was committed before the test seeds were run. Raw data: [`results/evaluation/runs.csv`](../results/evaluation/runs.csv). All money is simulated.
 
@@ -67,6 +69,8 @@ The hybrid contains that same PPO policy, so why does it buy too? Because the MP
 The cause is a design flaw. The MPC's controls are fill intensities with a positive minimum, so "do not quote" cannot be expressed as a target. It turns into "quote very wide". In calm markets a bid 11 ticks away is harmless. In a crash the price falls through it at once, while the MPC's fill model, fitted to calm data, still rates it as safe.
 
 The likely fix is to treat a withdrawn side as a hard constraint, not a target. **I have not applied it**, because changing the design after seeing test results and re-running on the same seeds would be fitting to the test set. It needs a new version and new seeds.
+
+**Update:** that has now been done. [Version 2](results_v2.md) fixes the failure, at a cost.
 
 ## Does the PPO training seed matter?
 

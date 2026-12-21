@@ -21,7 +21,7 @@ These measures and tests were written into `experiment.py` before any test-set r
 | 1.0M to 2.0M | PPO training |
 | 2.0M to 2.1M | fill-model fit, tuning, market study, software tests |
 | 3.0M to 3.1M | PPO checkpoint selection |
-| 9.0M to 9.1M | reported results only |
+| 9.0M to 9.1M | reported results only: the first 30 for version 1, 30 from 9,001,000 for version 2 |
 
 The dashboard refuses test seeds. Training scenarios are always milder than the evaluation ones (for example, shocks up to 300 ticks against 500), so the stress tests are out of distribution as well as out of sample.
 
@@ -30,6 +30,10 @@ The dashboard refuses test seeds. Training scenarios are always milder than the 
 - All strategies face the same seeds, scenarios, fees, latency, limits and risk engine.
 - Rule, MPC and hybrid are tuned on the same 20 calibration sessions, scored by P&L minus maximum drawdown. Each got two passes of 18 candidates. The first pass put all three at the edge of their grid, so a second, shifted grid followed (`results/tuning_first_pass.json`, `results/tuning.json`). PPO checkpoints are selected by the same score.
 - PPO still receives far more compute. That is inherent in the method.
+
+## The follow-up test
+
+Version 2 of the hybrid was designed after seeing version 1's test results, so it was judged on new seeds. It was tuned with 18 more candidates on the same calibration sessions, which gives the hybrid three passes against two for the others. Its tests (F1 to F4, `apex/evaluation/followup.py`) are Holm-adjusted together, separately from H1 to H3.
 
 ## Statistics
 
@@ -62,7 +66,9 @@ python scripts/calibrate_fill_model.py
 python scripts/tune.py rule mpc
 for s in 11 22 33; do python -m apex.training.train --run-id ppo_seed$s --seed $s; done
 python scripts/tune.py hybrid
-python -m apex.evaluation.experiment
+python -m apex.evaluation.followup
 ```
 
-`results/evaluation/manifest.json` records the full configuration, seeds, package versions and a hash of the checkpoint. The same seed gives the same simulation bit for bit on one machine. Neural-network training can differ slightly between processors.
+These commands reproduce version 2. For version 1, check out commit `c1c24af` and run `python -m apex.evaluation.experiment`.
+
+`manifest.json` in each results folder records the full configuration, seeds, package versions and a hash of the checkpoint. The same seed gives the same simulation bit for bit on one machine. Neural-network training can differ slightly between processors.

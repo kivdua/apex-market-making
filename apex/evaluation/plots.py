@@ -84,7 +84,7 @@ def equity(curves: list[dict[str, Any]], scenarios: list[str]) -> None:
     save(figure, "equity_curves")
 
 
-def hypotheses(summary: dict[str, Any]) -> None:
+def hypotheses(summary: dict[str, Any], name_: str = "hypotheses") -> None:
     """One panel per hypothesis: each has its own unit, so none share an axis."""
     figure, axes = plt.subplots(1, 3, figsize=(11, 3.6), layout="constrained")
     units = {"H1": "RMS inventory, shares", "H2": "Violations per session", "H3": "SD of session Sharpe"}
@@ -105,7 +105,35 @@ def hypotheses(summary: dict[str, Any]) -> None:
     axes[2].set_xlabel("Hybrid minus other")
     figure.suptitle("Paired differences with 95% intervals. Left of zero favours the hybrid.",
                     x=0.01, ha="left", fontsize=12)  # fmt: skip
-    save(figure, "hypotheses")
+    save(figure, name_)
+
+
+def versions(followup: dict[str, Any]) -> None:
+    """PPO and both hybrid versions on the same new seeds."""
+    arms = {"ppo": STRATEGY["ppo"], "hybrid_v1": ("Hybrid v1", "#9a9a9a"), "hybrid": ("Hybrid v2", "#f2a600")}
+    scenarios = list(dict.fromkeys(r["scenario"] for r in followup["table"]))
+    figure, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True, layout="constrained")
+    for axis, (metric, label) in zip(axes, (("pnl", "P&L per session ($)"),
+                                            ("inventory_rms", "RMS inventory (shares)")), strict=True):  # fmt: skip
+        for offset, (key, (_, color)) in zip((-0.24, 0, 0.24), arms.items(), strict=True):
+            cells = [next(r for r in followup["table"] if r["scenario"] == s and r["strategy"] == key)
+                     ["metrics"][metric] for s in scenarios]  # fmt: skip
+            mean = np.array([c["mean"] for c in cells])
+            error = [mean - [c["ci_low"] for c in cells], np.array([c["ci_high"] for c in cells]) - mean]
+            axis.errorbar(mean, np.arange(len(scenarios)) + offset, xerr=error, fmt="o", ms=7, lw=1.8,
+                          capsize=2, color=color)  # fmt: skip
+        axis.set_xlabel(label)
+        axis.grid(axis="x")
+        axis.grid(visible=False, axis="y")
+    axes[0].axvline(0, color=MUTED, lw=1.2, ls=(0, (6, 4)))
+    axes[1].set_xlim(left=0)
+    axes[0].set_yticks(range(len(scenarios)), [words(s) for s in scenarios])
+    axes[0].invert_yaxis()
+    figure.suptitle(f"Hybrid before and after the fix (mean and 95% interval, {len(followup['seeds'])} new seeds)",
+                    x=0.01, ha="left", fontsize=12)  # fmt: skip
+    handles = [plt.Line2D([], [], color=c, marker="o", lw=1.8, label=n) for n, c in arms.values()]
+    figure.legend(handles=handles, ncols=3, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
+    save(figure, "hybrid_versions")
 
 
 def learning_curves() -> None:
@@ -163,6 +191,11 @@ def main() -> None:
     scenario_bars(summary, "max_drawdown", "Maximum drawdown, $", "drawdown_by_scenario")
     equity(read(RESULTS / "evaluation" / "curves.json"), summary["scenarios"])
     hypotheses(summary)
+    second = RESULTS / "evaluation_v2"
+    if (second / "followup.json").exists():
+        scenario_bars(read(second / "summary.json"), "pnl", "P&L per session, $", "pnl_by_scenario_v2")
+        hypotheses(read(second / "summary.json"), "hypotheses_v2")
+        versions(read(second / "followup.json"))
     learning_curves()
     market_study(read(RESULTS / "market_study" / "summary.json"))
 

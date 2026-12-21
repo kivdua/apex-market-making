@@ -8,17 +8,23 @@ A research platform that asks whether **reinforcement learning combined with mod
 
 ## What I found
 
-Four strategies, six scenarios, 30 random seeds never used for training or tuning.
+I ran the experiment twice. The first run exposed a design flaw. I fixed it and tested the fix on 30 new random seeds, with the design and tests committed beforehand.
 
-| Hypothesis | Result |
-|---|---|
-| The hybrid carries less inventory risk than pure RL | **Supported** in all six scenarios (11% to 24% less) |
-| The hybrid breaks fewer risk rules in volatile markets | **Supported**, though partly by design |
-| The hybrid performs more consistently across market conditions | **Contradicted** |
+| Hypothesis | Version 1 | Version 2, new seeds |
+|---|---|---|
+| The hybrid carries less inventory risk than pure RL | Supported in 6 of 6 scenarios | Supported in 1 of 6 |
+| It breaks fewer risk rules in volatile markets | Supported, partly by design | Supported, partly by design |
+| It is more consistent across markets than pure RL | **Contradicted** | Inconclusive |
 
-In normal and thin markets the hybrid had the best or near-best risk-adjusted return. In a price crash it lost money while pure RL made money. I traced this to a design flaw: when the learned policy wants to stop buying, the optimiser can only express that as "bid very low", and a falling price runs straight through the bid. [Full results and analysis](docs/results.md)
+**The flaw.** In a price crash, version 1 lost money while pure RL did not. When the learned policy wanted to stop buying, the optimiser could only express that as "bid very low", and a falling price ran straight through the bid.
 
-![P&L by scenario](docs/images/pnl_by_scenario.png)
+**The fix.** The policy's "stop" is now a hard constraint. Average crash P&L went from −$376 to $251 per session, and drawdown fell by 45%.
+
+**The cost.** Version 2 earns less in thin markets and loses most of the inventory advantage. Overall it performs about as well as pure RL while requesting almost no unsafe orders. It is not clearly better.
+
+![Hybrid before and after the fix](docs/images/hybrid_versions.png)
+
+[First evaluation and failure analysis](docs/results.md) · [Follow-up on new seeds](docs/results_v2.md)
 
 ## Why this problem
 
@@ -98,7 +104,7 @@ Settings are in `configs/training.yaml`. Progress, checkpoints and the best mode
 ## Evaluate
 
 ```bash
-python -m apex.evaluation.experiment      # four strategies, six scenarios, 30 unseen seeds
+python -m apex.evaluation.followup        # latest results: all strategies and both hybrid versions
 python -m apex.evaluation.market_study    # how the market reacts to one change at a time
 python -m apex.evaluation.plots           # redraw every figure from the saved results
 ```
@@ -135,7 +141,8 @@ Training, tuning, checkpoint selection and testing use separate ranges of random
 
 More detail:
 
-- [Results and failure analysis](docs/results.md)
+- [First results and failure analysis](docs/results.md)
+- [Follow-up: fixing the failure](docs/results_v2.md)
 - [Experimental methodology](docs/methodology.md)
 - [Market simulation and choice of ABIDES](docs/market_simulation.md)
 - [Reinforcement learning formulation](docs/reinforcement_learning.md)
@@ -153,7 +160,7 @@ More detail:
 
 ## Future work
 
-- Let the policy withdraw a quote as a hard constraint inside the MPC, then test on new seeds. This targets the crash failure directly.
+- Let the optimiser overrule the policy only when its fill model matches recent fills. This might combine version 1's low inventory with version 2's crash behaviour.
 - Train the policy with the MPC in the loop, so it learns how its proposals are altered.
 - Fit the fill model online, so the MPC notices when liquidity changes.
 - Calibrate the market to real order-book data.

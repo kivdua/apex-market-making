@@ -76,7 +76,7 @@ class TrainRequest(_Body):
 def create_app(
     database: Path = REPO_ROOT / "results" / "apex.db",
     training_dir: Path = TRAINING_DIR,
-    evaluation_dir: Path = REPO_ROOT / "results" / "evaluation",
+    evaluation_dir: Path = REPO_ROOT / "results" / "evaluation_v2",
     frontend: Path = REPO_ROOT / "frontend" / "dist",
 ) -> FastAPI:
     store = ExperimentStore(database)
@@ -266,7 +266,7 @@ def create_app(
         """The published evaluation, exactly as written by apex.evaluation.experiment."""
         path = evaluation_dir / "summary.json"
         if not path.exists():
-            raise HTTPException(404, "no evaluation yet; run `python -m apex.evaluation.experiment`")
+            raise HTTPException(404, "no evaluation yet; run `python -m apex.evaluation.followup`")
         summary = json.loads(path.read_text())
         curves = evaluation_dir / "curves.json"
         summary["curves"] = json.loads(curves.read_text()) if curves.exists() else []

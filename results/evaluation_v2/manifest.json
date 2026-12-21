@@ -1,0 +1,248 @@
+{
+ "created_at": "2026-12-21T12:06:12Z",
+ "elapsed_s": 603,
+ "config": {
+  "market": {
+   "symbol": "ABM",
+   "initial_price": 100000,
+   "fundamental_vol": 4.0,
+   "fundamental_reversion": 0.0001,
+   "fundamental_grid_ms": 100,
+   "noise_rate": 0.6,
+   "n_value": 40,
+   "value_rate": 1.2,
+   "value_urgency_ticks": 20.0,
+   "value_obs_variance": 50.0,
+   "n_zero_intelligence": 40,
+   "zi_rate": 3.0,
+   "zi_min_offset": 8,
+   "zi_offset_mean": 12.0,
+   "zi_market_prob": 0.08,
+   "n_momentum": 2,
+   "momentum_period": 6.0,
+   "n_mean_reversion": 5,
+   "mean_reversion_period": 6.0,
+   "mean_reversion_threshold": 6.0,
+   "n_market_makers": 1,
+   "mm_period": 5.0,
+   "mm_levels": 5,
+   "mm_pov": 0.05,
+   "mm_min_size": 100,
+   "mm_window": 10,
+   "mm_level_ticks": 3,
+   "order_size_scale": 0.5,
+   "background_latency_ms": [
+    0.5,
+    13.0
+   ],
+   "latency_jitter": 0.1
+  },
+  "session": {
+   "warmup_s": 330,
+   "horizon_s": 1800,
+   "decision_interval_s": 1.0,
+   "initial_cash": 100000000.0,
+   "agent_latency_ms": 1.0,
+   "book_depth": 10
+  },
+  "costs": {
+   "maker_fee": 0.05,
+   "taker_fee": 0.3
+  },
+  "risk": {
+   "max_inventory": 300,
+   "max_order_size": 100,
+   "max_open_exposure": 50000000.0,
+   "max_drawdown": 40000.0,
+   "price_collar_ticks": 200,
+   "max_data_age_s": 2.5,
+   "disconnect_after_s": 5.0,
+   "reconnect_cooldown_s": 3.0
+  },
+  "reward": {
+   "inventory_penalty": 0.2,
+   "speculation_damping": 0.05,
+   "adverse_selection_penalty": 0.05,
+   "adverse_selection_horizon": 5,
+   "cancel_penalty": 0.005,
+   "free_cancels_per_step": 1,
+   "suspension_penalty": 10.0,
+   "scale": 100.0
+  },
+  "mpc": {
+   "horizon": 15,
+   "dt_s": 2.0,
+   "quote_size": 50,
+   "risk_aversion": 1e-05,
+   "terminal_penalty": 0.0001,
+   "min_half_spread": 1.0,
+   "max_half_spread": 12.0,
+   "inventory_buffer": 50,
+   "max_reduce_rate": 20.0,
+   "alpha_decay": 0.7,
+   "smoothing": 0.05,
+   "slack_penalty": 50.0,
+   "fill_intensity": 35.9781,
+   "fill_decay": 0.3199,
+   "alpha_microprice": 0.3057,
+   "alpha_flow": 0.655,
+   "adverse_selection": 2.5
+  },
+  "hybrid": {
+   "tracking_weight": 600.0,
+   "risk_softening": 0.75,
+   "withdrawal": "strict"
+  },
+  "rule": {
+   "half_spread": 4.0,
+   "skew_ticks": 20.0,
+   "quote_size": 50,
+   "vol_multiplier": 1.0
+  }
+ },
+ "config_digest": "150440e42d26",
+ "scenarios": [
+  {
+   "name": "normal",
+   "description": "Base market with no stress events.",
+   "split": "eval",
+   "market_overrides": {},
+   "shocks": [],
+   "volatility": [],
+   "liquidity": [],
+   "latency": [],
+   "outages": []
+  },
+  {
+   "name": "price_crash",
+   "description": "Fundamental value falls 500 ticks in 10 s while a forced seller unloads 3,000 shares.",
+   "split": "eval",
+   "market_overrides": {},
+   "shocks": [
+    {
+     "start_s": 600.0,
+     "duration_s": 10.0,
+     "size": -500.0,
+     "liquidation_shares": 3000
+    }
+   ],
+   "volatility": [],
+   "liquidity": [],
+   "latency": [],
+   "outages": []
+  },
+  {
+   "name": "extreme_volatility",
+   "description": "Fundamental volatility is four times normal for ten minutes.",
+   "split": "eval",
+   "market_overrides": {},
+   "shocks": [],
+   "volatility": [
+    {
+     "start_s": 600.0,
+     "duration_s": 600.0,
+     "multiplier": 4.0
+    }
+   ],
+   "liquidity": [],
+   "latency": [],
+   "outages": []
+  },
+  {
+   "name": "liquidity_withdrawal",
+   "description": "The competing market maker and 75% of zero-intelligence flow leave for ten minutes.",
+   "split": "eval",
+   "market_overrides": {},
+   "shocks": [],
+   "volatility": [],
+   "liquidity": [
+    {
+     "start_s": 600.0,
+     "duration_s": 600.0,
+     "zi_participation": 0.25
+    }
+   ],
+   "latency": [],
+   "outages": []
+  },
+  {
+   "name": "latency_spike",
+   "description": "APEX's one-way latency rises from 1 ms to 401 ms for ten minutes.",
+   "split": "eval",
+   "market_overrides": {},
+   "shocks": [],
+   "volatility": [],
+   "liquidity": [],
+   "latency": [
+    {
+     "start_s": 600.0,
+     "duration_s": 600.0,
+     "agent_extra_ms": 400.0,
+     "background_extra_ms": 0.0
+    }
+   ],
+   "outages": []
+  },
+  {
+   "name": "exchange_outage",
+   "description": "The exchange gateway stops responding for 60 s; the backlog is replayed on recovery.",
+   "split": "eval",
+   "market_overrides": {},
+   "shocks": [],
+   "volatility": [],
+   "liquidity": [],
+   "latency": [],
+   "outages": [
+    {
+     "start_s": 900.0,
+     "duration_s": 60.0
+    }
+   ]
+  }
+ ],
+ "seeds": [
+  9001000,
+  9001001,
+  9001002,
+  9001003,
+  9001004,
+  9001005,
+  9001006,
+  9001007,
+  9001008,
+  9001009,
+  9001010,
+  9001011,
+  9001012,
+  9001013,
+  9001014,
+  9001015,
+  9001016,
+  9001017,
+  9001018,
+  9001019,
+  9001020,
+  9001021,
+  9001022,
+  9001023,
+  9001024,
+  9001025,
+  9001026,
+  9001027,
+  9001028,
+  9001029
+ ],
+ "checkpoint_sha256": "d42dde28169d81c2399b4e7e0f660c8a9bec0768bd6d3671b467d2f82d587014",
+ "python": "3.12.4",
+ "platform": "macOS-15.5-arm64-arm-64bit",
+ "packages": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "torch": "2.16.0",
+  "stable-baselines3": "2.9.2",
+  "casadi": "3.8.2",
+  "gymnasium": "1.4.0",
+  "scipy": "1.18.1"
+ },
+ "command": ""
+}

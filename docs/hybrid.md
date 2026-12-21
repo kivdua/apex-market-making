@@ -21,7 +21,8 @@ $$-w(q)\,\Delta\left[\Big(\frac{u^b_0-\hat u^b}{u_{\max}}\Big)^2+\Big(\frac{u^a_
 - $w_0$ is in cents per second: what the solver will sacrifice rather than depart completely from the policy.
 - $\beta$ makes the policy's influence fade as inventory approaches its limit.
 - Constraints are unaffected by $w_0$. However strongly the policy insists, the inventory band and quote closure still apply.
-- $w_0=0$ is exactly the pure MPC. As $w_0\to\infty$ it follows the policy wherever the constraints allow.
+- If the policy withdraws a side, that side is closed at the first stage. This is a hard constraint, whatever the weight.
+- $w_0=0$ is the pure MPC, apart from withdrawn sides. As $w_0\to\infty$ it follows the policy wherever the constraints allow.
 
 ## Why this structure
 
@@ -38,6 +39,6 @@ The last point matters for the research question. The hybrid uses precisely the 
 
 The policy was not trained with the MPC in the loop, so it does not know its proposals will be altered. The hybrid also inherits the MPC's modelling errors: if the fitted fill curve is wrong in some regime, it will overrule the policy for a bad reason.
 
-This happened. "Do not quote" has no exact equivalent as a target intensity, so the optimiser turns it into a wide quote, and in a price crash that quote is filled at once. See [the failure analysis](results.md#why-the-hybrid-fails-in-the-crash).
+This happened in version 1. "Do not quote" has no exact equivalent as a target intensity, so the optimiser turned it into a wide quote, and in a price crash that quote was filled at once. See [the failure analysis](results.md#why-the-hybrid-fails-in-the-crash). Version 2 makes withdrawal a hard constraint, [tested on new seeds](results_v2.md).
 
-The tuned weights are $w_0=2400$ and $\beta=0.75$: the best hybrid follows the policy closely when flat, and gives the MPC more say as inventory builds.
+The tuned weights are $w_0=600$ and $\beta=0.75$ (version 1: 2400 and 0.75): the best hybrid follows the policy closely when flat, and gives the MPC more say as inventory builds.
