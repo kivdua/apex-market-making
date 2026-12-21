@@ -1,0 +1,4 @@
+name: exchange_outage
+description: The exchange gateway stops responding for 60 s; the backlog is replayed on recovery.
+outages:
+  - {start_s: 900, duration_s: 60}

@@ -1,0 +1,4 @@
+name: liquidity_withdrawal
+description: The competing market maker and 75% of zero-intelligence flow leave for ten minutes.
+liquidity:
+  - {start_s: 600, duration_s: 600, zi_participation: 0.25}

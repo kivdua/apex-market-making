@@ -1,0 +1,4 @@
+name: price_crash
+description: Fundamental value falls 500 ticks in 10 s while a forced seller unloads 3,000 shares.
+shocks:
+  - {start_s: 600, duration_s: 10, size: -500, liquidation_shares: 3000}

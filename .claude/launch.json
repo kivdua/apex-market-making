@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "apex", "runtimeExecutable": ".venv/bin/python", "runtimeArgs": ["-m", "apex.backend"], "port": 8000 }
+  ]
+}

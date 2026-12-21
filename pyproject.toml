@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apex-market-making"
+version = "0.1.0"
+description = "Research platform comparing RL, MPC and hybrid market makers in ABIDES (simulation only)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+dependencies = [
+  # ABIDES-JPMC is archived and not on PyPI, so it is pinned to the last upstream commit.
+  "abides-core @ git+https://github.com/jpmorganchase/abides-jpmc-public@f9cbe51342b7dedd9587e4e069040d68a5c6477f#subdirectory=abides-core",
+  "abides-markets @ git+https://github.com/jpmorganchase/abides-jpmc-public@f9cbe51342b7dedd9587e4e069040d68a5c6477f#subdirectory=abides-markets",
+  # Undeclared runtime dependencies of ABIDES.
+  "coloredlogs>=15",
+  "psutil>=5.8",
+  "tqdm>=4.61",
+  "numpy>=1.26,<3",
+  # pandas 3 changed timedelta resolution, which makes abides_core.utils.str_to_ns return
+  # microseconds labelled as nanoseconds.  Do not relax this pin.
+  "pandas>=2.2,<3",
+  "scipy>=1.11",
+  "torch>=2.8,<3",
+  "gymnasium>=0.29.1,<2",
+  "stable-baselines3>=2.7,<3",
+  "casadi>=3.6.5,<4",
+  "pydantic>=2.7,<3",
+  "pyyaml>=6",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+include = ["apex*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::SyntaxWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF002", "RUF003", "RUF005"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["apex"]
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+disable_error_code = ["import-untyped"]
+
+[[tool.mypy.overrides]]
+module = ["abides_core.*", "abides_markets.*", "casadi.*"]
+follow_imports = "skip"

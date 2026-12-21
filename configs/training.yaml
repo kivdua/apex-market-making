@@ -1,0 +1,18 @@
+# PPO hyperparameters.  Seeds come from the "train" and "validation" ranges only.
+total_timesteps: 1200000
+n_envs: 3
+seed: 11
+horizon_s: 600
+n_steps: 1024
+batch_size: 512
+n_epochs: 8
+learning_rate: 0.0003
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+ent_coef: 0.01
+vf_coef: 0.5
+max_grad_norm: 0.5
+hidden_sizes: [64, 64]
+eval_every: 150000
+eval_sessions: 20

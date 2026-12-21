@@ -1,0 +1,9 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+frontend/dist
+results/logs
+results/smoke
+results/*.db*
+log

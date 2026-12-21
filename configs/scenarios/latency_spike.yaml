@@ -1,0 +1,4 @@
+name: latency_spike
+description: APEX's one-way latency rises from 1 ms to 401 ms for ten minutes.
+latency:
+  - {start_s: 600, duration_s: 600, agent_extra_ms: 400}

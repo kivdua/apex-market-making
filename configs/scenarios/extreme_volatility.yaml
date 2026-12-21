@@ -1,0 +1,4 @@
+name: extreme_volatility
+description: Fundamental volatility is four times normal for ten minutes.
+volatility:
+  - {start_s: 600, duration_s: 600, multiplier: 4.0}
