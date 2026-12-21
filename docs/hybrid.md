@@ -37,3 +37,7 @@ The last point matters for the research question. The hybrid uses precisely the 
 ## What it cannot do
 
 The policy was not trained with the MPC in the loop, so it does not know its proposals will be altered. The hybrid also inherits the MPC's modelling errors: if the fitted fill curve is wrong in some regime, it will overrule the policy for a bad reason.
+
+This happened. "Do not quote" has no exact equivalent as a target intensity, so the optimiser turns it into a wide quote, and in a price crash that quote is filled at once. See [the failure analysis](results.md#why-the-hybrid-fails-in-the-crash).
+
+The tuned weights are $w_0=2400$ and $\beta=0.75$: the best hybrid follows the policy closely when flat, and gives the MPC more say as inventory builds.

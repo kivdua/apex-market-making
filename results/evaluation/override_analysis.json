@@ -1,0 +1,20 @@
+{
+ "calm": {
+  "decisions": 9000,
+  "policy_proposed_no_bid": 0.2131111111111111,
+  "bid_anyway_when_policy_proposed_none": 0.9781021897810219,
+  "median_bid_offset_when_policy_proposed_none": 10.5,
+  "hybrid_bid_present": 0.9936666666666667,
+  "mean_offset_proposed": 3.1643554549313713,
+  "mean_offset_final": 4.074925711051366
+ },
+ "crash": {
+  "decisions": 270,
+  "policy_proposed_no_bid": 0.5851851851851851,
+  "bid_anyway_when_policy_proposed_none": 0.7531645569620253,
+  "median_bid_offset_when_policy_proposed_none": 11.0,
+  "hybrid_bid_present": 0.8074074074074075,
+  "mean_offset_proposed": 3.282828282828283,
+  "mean_offset_final": 4.313131313131313
+ }
+}

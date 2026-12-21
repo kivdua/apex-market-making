@@ -4,9 +4,21 @@ A research platform that asks whether **reinforcement learning combined with mod
 
 **Simulation only.** APEX has no brokerage connection and cannot place a real order. Nothing here is evidence that a strategy would make money in a real market.
 
-![Dashboard](docs/images/dashboard.png)
+![Dashboard](docs/images/dashboard.jpg)
 
-<!-- RESULTS -->
+## What I found
+
+Four strategies, six scenarios, 30 random seeds never used for training or tuning.
+
+| Hypothesis | Result |
+|---|---|
+| The hybrid carries less inventory risk than pure RL | **Supported** in all six scenarios (11% to 24% less) |
+| The hybrid breaks fewer risk rules in volatile markets | **Supported**, though partly by design |
+| The hybrid performs more consistently across market conditions | **Contradicted** |
+
+In normal and thin markets the hybrid had the best or near-best risk-adjusted return. In a price crash it lost money while pure RL made money. I traced this to a design flaw: when the learned policy wants to stop buying, the optimiser can only express that as "bid very low", and a falling price runs straight through the bid. [Full results and analysis](docs/results.md)
+
+![P&L by scenario](docs/images/pnl_by_scenario.png)
 
 ## Why this problem
 
@@ -102,7 +114,9 @@ python -m apex.evaluation.plots           # redraw every figure from the saved r
 | Strategy comparison | the published evaluation: statistics, equity, drawdown, hypothesis tests |
 | Experiment history | every finished session with configuration, seed, log and CSV export |
 
-![Live market](docs/images/live_market.png)
+![Live market](docs/images/live_market.jpg)
+
+More screenshots: [agent control](docs/images/agent_control.jpg), [training lab](docs/images/training_lab.jpg), [strategy comparison](docs/images/strategy_comparison.jpg), [experiment history](docs/images/experiment_history.jpg).
 
 The server listens on this computer only and refuses requests from other websites.
 
@@ -121,6 +135,7 @@ Training, tuning, checkpoint selection and testing use separate ranges of random
 
 More detail:
 
+- [Results and failure analysis](docs/results.md)
 - [Experimental methodology](docs/methodology.md)
 - [Market simulation and choice of ABIDES](docs/market_simulation.md)
 - [Reinforcement learning formulation](docs/reinforcement_learning.md)
@@ -138,6 +153,7 @@ More detail:
 
 ## Future work
 
+- Let the policy withdraw a quote as a hard constraint inside the MPC, then test on new seeds. This targets the crash failure directly.
 - Train the policy with the MPC in the loop, so it learns how its proposals are altered.
 - Fit the fill model online, so the MPC notices when liquidity changes.
 - Calibrate the market to real order-book data.

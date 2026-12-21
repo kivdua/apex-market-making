@@ -93,7 +93,7 @@ function Decision({ sim }: { sim: Simulation }) {
     typeof value !== "number" ? (value == null ? "None" : String(value))
       : key.startsWith("proposed") ? price(value) : number(value, 2);
   const rows: [string, string][] = [
-    ["Decision", words(label)],
+    ["Decision", words(label).replace("Rl:", "RL: ")],
     ["Bid", tick.quote_bid == null ? "Not quoting" : `${number(bid_size)} at ${price(tick.quote_bid)}`],
     ["Ask", tick.quote_ask == null ? "Not quoting" : `${number(ask_size)} at ${price(tick.quote_ask)}`],
     ["Inventory reduction", reduce ? `${number(reduce)} shares at market` : "None"],

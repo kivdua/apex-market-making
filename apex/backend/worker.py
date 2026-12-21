@@ -22,13 +22,15 @@ def tick_payload(
     start = session.market.trading_start_ns
     book = session.perception.snapshot
     initial = session.config.session.initial_cash
+    quoting = session.risk.can_quote  # in any other state the engine has cancelled the quotes
     return {
         "type": "tick", "step": len(session.records), "t": session.elapsed_s,
         "bid": obs.bid, "ask": obs.ask, "mid": obs.mid, "spread": obs.spread,
         "microprice": obs.microprice, "imbalance": obs.imbalance, "volatility": obs.volatility,
         "flow_imbalance": obs.flow_imbalance, "trade_intensity": obs.trade_intensity,
         "bids": book.bids if book else [], "asks": book.asks if book else [],
-        "quote_bid": decision.bid_price, "quote_ask": decision.ask_price,
+        "quote_bid": decision.bid_price if quoting else None,
+        "quote_ask": decision.ask_price if quoting else None,
         "decision": {"label": decision.label, "bid_size": decision.bid_size, "ask_size": decision.ask_size,
                      "reduce": decision.reduce, **decision.diagnostics},
         "inventory": obs.inventory, "cash": obs.cash / 100, "equity": obs.equity / 100,
