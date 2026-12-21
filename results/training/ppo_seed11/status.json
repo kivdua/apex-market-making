@@ -1,0 +1,9 @@
+{
+  "run_id": "ppo_seed11",
+  "status": "completed",
+  "pid": 36944,
+  "started_at": 1797812487.5887208,
+  "total_timesteps": 1200000,
+  "updated_at": 1797814887.363708,
+  "best_score": 295.438681250149
+}

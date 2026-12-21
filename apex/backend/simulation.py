@@ -133,7 +133,6 @@ class SimulationManager:
             return True
         elif kind == "result":
             assert self.request is not None
-            self.status, self.metrics = event["status"], event["metrics"]
             self.experiment_id = self._store.add(
                 status=event["status"], strategy=self.request["strategy"],
                 scenario=self.request["scenario"]["name"], seed=self.request["seed"],
@@ -142,6 +141,9 @@ class SimulationManager:
                 config={"apex": self.request["config"], "scenario": self.request["scenario"]},
                 metrics=event["metrics"], series=event["series"], log=event["log"],
             )  # fmt: skip
+            # Status last: readers do not take the lock, and "finished" must imply "saved".
+            self.metrics = event["metrics"]
+            self.status = event["status"]
             return True
         return False
 

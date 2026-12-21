@@ -28,7 +28,7 @@ The dashboard refuses test seeds. Training scenarios are always milder than the 
 ## Fairness
 
 - All strategies face the same seeds, scenarios, fees, latency, limits and risk engine.
-- Rule, MPC and hybrid are tuned on the same 20 calibration sessions with 18 candidates each, scored by P&L minus maximum drawdown. PPO checkpoints are selected by the same score.
+- Rule, MPC and hybrid are tuned on the same 20 calibration sessions, scored by P&L minus maximum drawdown. Each got two passes of 18 candidates. The first pass put all three at the edge of their grid, so a second, shifted grid followed (`results/tuning_first_pass.json`, `results/tuning.json`). PPO checkpoints are selected by the same score.
 - PPO still receives far more compute. That is inherent in the method.
 
 ## Statistics

@@ -28,7 +28,7 @@ GRIDS = {
     "rule": {"half_spread": [3.0, 4.0, 6.0], "skew_ticks": [10.0, 20.0, 30.0], "vol_multiplier": [0.0, 1.0]},
     "mpc": {"risk_aversion": [1e-5, 2.5e-5, 5e-5], "adverse_selection": [2.0, 2.5, 3.5],
             "terminal_penalty": [1e-4, 5e-4]},
-    "hybrid": {"tracking_weight": [2.0, 5.0, 10.0, 20.0, 50.0, 150.0], "risk_softening": [0.5, 0.75, 1.0]},
+    "hybrid": {"tracking_weight": [100.0, 150.0, 300.0, 600.0, 1200.0, 2400.0], "risk_softening": [0.5, 0.75, 1.0]},
 }  # fmt: skip
 SESSIONS = 20
 HORIZON_S = 900

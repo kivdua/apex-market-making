@@ -1,0 +1,123 @@
+{
+  "training": {
+    "total_timesteps": 1200000,
+    "n_envs": 3,
+    "seed": 11,
+    "horizon_s": 600,
+    "n_steps": 1024,
+    "batch_size": 512,
+    "n_epochs": 8,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "eval_every": 150000,
+    "eval_sessions": 20
+  },
+  "apex": {
+    "market": {
+      "symbol": "ABM",
+      "initial_price": 100000,
+      "fundamental_vol": 4.0,
+      "fundamental_reversion": 0.0001,
+      "fundamental_grid_ms": 100,
+      "noise_rate": 0.6,
+      "n_value": 40,
+      "value_rate": 1.2,
+      "value_urgency_ticks": 20.0,
+      "value_obs_variance": 50.0,
+      "n_zero_intelligence": 40,
+      "zi_rate": 3.0,
+      "zi_min_offset": 8,
+      "zi_offset_mean": 12.0,
+      "zi_market_prob": 0.08,
+      "n_momentum": 2,
+      "momentum_period": 6.0,
+      "n_mean_reversion": 5,
+      "mean_reversion_period": 6.0,
+      "mean_reversion_threshold": 6.0,
+      "n_market_makers": 1,
+      "mm_period": 5.0,
+      "mm_levels": 5,
+      "mm_pov": 0.05,
+      "mm_min_size": 100,
+      "mm_window": 10,
+      "mm_level_ticks": 3,
+      "order_size_scale": 0.5,
+      "background_latency_ms": [
+        0.5,
+        13.0
+      ],
+      "latency_jitter": 0.1
+    },
+    "session": {
+      "warmup_s": 330,
+      "horizon_s": 600,
+      "decision_interval_s": 1.0,
+      "initial_cash": 100000000.0,
+      "agent_latency_ms": 1.0,
+      "book_depth": 10
+    },
+    "costs": {
+      "maker_fee": 0.05,
+      "taker_fee": 0.3
+    },
+    "risk": {
+      "max_inventory": 300,
+      "max_order_size": 100,
+      "max_open_exposure": 50000000.0,
+      "max_drawdown": 40000.0,
+      "price_collar_ticks": 200,
+      "max_data_age_s": 2.5,
+      "disconnect_after_s": 5.0,
+      "reconnect_cooldown_s": 3.0
+    },
+    "reward": {
+      "inventory_penalty": 0.2,
+      "speculation_damping": 0.05,
+      "adverse_selection_penalty": 0.05,
+      "adverse_selection_horizon": 5,
+      "cancel_penalty": 0.005,
+      "free_cancels_per_step": 1,
+      "suspension_penalty": 10.0,
+      "scale": 100.0
+    },
+    "mpc": {
+      "horizon": 15,
+      "dt_s": 2.0,
+      "quote_size": 50,
+      "risk_aversion": 0.0002,
+      "terminal_penalty": 0.002,
+      "min_half_spread": 1.0,
+      "max_half_spread": 12.0,
+      "inventory_buffer": 50,
+      "max_reduce_rate": 20.0,
+      "alpha_decay": 0.7,
+      "smoothing": 0.05,
+      "slack_penalty": 50.0,
+      "fill_intensity": 35.9781,
+      "fill_decay": 0.3199,
+      "alpha_microprice": 0.3057,
+      "alpha_flow": 0.655,
+      "adverse_selection": 2.4657
+    },
+    "hybrid": {
+      "tracking_weight": 20.0,
+      "risk_softening": 0.75
+    },
+    "rule": {
+      "half_spread": 3.0,
+      "skew_ticks": 3.0,
+      "quote_size": 50,
+      "vol_multiplier": 1.0
+    }
+  },
+  "apex_digest": "4411a18789ab"
+}
