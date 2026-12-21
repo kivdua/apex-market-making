@@ -11,11 +11,12 @@ import json
 import numpy as np
 
 from apex.config import REPO_ROOT, PriceShock, ScenarioConfig, load_config, load_scenario
-from apex.controllers.factory import DEFAULT_CHECKPOINT, STRATEGIES
+from apex.controllers.factory import DEFAULT_CHECKPOINT
 from apex.evaluation.runner import Job, run_jobs
 from apex.evaluation.stats import summarise
 from apex.twin.seeds import seeds
 
+STRATEGIES = ("rule", "ppo", "mpc", "hybrid_v1")  # explains the first evaluation
 START, END = 600, 640
 
 

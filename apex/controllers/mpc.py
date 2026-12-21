@@ -42,6 +42,8 @@ class Reference:
     ask: float
     reduce_rate: float
     weight: float
+    close_bid: bool = False  # hard constraint: no bid at the first stage
+    close_ask: bool = False
 
 
 @dataclass(frozen=True)
@@ -150,9 +152,9 @@ class MarketMakingMPC:
         ubx[(2 * n if inventory >= 0 else 3 * n) : (3 * n if inventory >= 0 else 4 * n)] = 0.0
         # Fills are lumpy although the model is continuous: close a side at the first stage
         # if one complete fill there would cross the hard limit.
-        if inventory + c.quote_size > self.risk.max_inventory:
+        if ref.close_bid or inventory + c.quote_size > self.risk.max_inventory:
             ubx[0] = self.u_min
-        if -inventory + c.quote_size > self.risk.max_inventory:
+        if ref.close_ask or -inventory + c.quote_size > self.risk.max_inventory:
             ubx[n] = self.u_min
 
         start = self._initial_guess(inventory) if self._warm is None else self._warm.copy()
@@ -238,6 +240,9 @@ class HybridController(MPCController):
     The policy's quotes enter the MPC as a first-stage reference.  The solver departs from
     it only where predicted spread income, inventory risk or a constraint outweighs the
     tracking term, and that term weakens as inventory approaches the limit.
+
+    A side the policy withdraws is a hard constraint, not a target.  "Do not quote" has no
+    equivalent intensity: as a target it became a wide quote, which a crash fills at once.
     """
 
     name = "hybrid"
@@ -275,4 +280,9 @@ class HybridController(MPCController):
         usage = min(1.0, abs(obs.inventory) / self._max_inventory)
         weight = self._hybrid.tracking_weight * (1 - self._hybrid.risk_softening * usage)
         rate = min(proposal.reduce / self._interval, mpc.config.max_reduce_rate)
-        return Reference(intensity(bid), intensity(ask), rate, weight)
+        mode = self._hybrid.withdrawal
+        # "adding": a veto may stop the position growing but never block a quote that shrinks it.
+        bid_may_close = mode == "strict" or (mode == "adding" and obs.inventory >= 0)
+        ask_may_close = mode == "strict" or (mode == "adding" and obs.inventory <= 0)
+        return Reference(intensity(bid), intensity(ask), rate, weight,
+                         bid is None and bid_may_close, ask is None and ask_may_close)  # fmt: skip

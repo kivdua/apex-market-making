@@ -28,13 +28,15 @@ GRIDS = {
     "rule": {"half_spread": [3.0, 4.0, 6.0], "skew_ticks": [10.0, 20.0, 30.0], "vol_multiplier": [0.0, 1.0]},
     "mpc": {"risk_aversion": [1e-5, 2.5e-5, 5e-5], "adverse_selection": [2.0, 2.5, 3.5],
             "terminal_penalty": [1e-4, 5e-4]},
-    "hybrid": {"tracking_weight": [100.0, 150.0, 300.0, 600.0, 1200.0, 2400.0], "risk_softening": [0.5, 0.75, 1.0]},
+    # Version 2.  Version 1's two passes are recorded as "hybrid" (first pass) and "hybrid_v1".
+    "hybrid": {"withdrawal": ["adding", "strict"], "tracking_weight": [600.0, 2400.0, 9600.0],
+               "risk_softening": [0.5, 0.75, 1.0]},
 }  # fmt: skip
 SESSIONS = 20
 HORIZON_S = 900
 
 
-def tune(name: str, workers: int) -> dict[str, float]:
+def tune(name: str, workers: int) -> dict[str, float | str]:
     base = load_config().with_updates(session={"horizon_s": HORIZON_S})
     grid = GRIDS[name]
     candidates = [dict(zip(grid, values, strict=True)) for values in itertools.product(*grid.values())]

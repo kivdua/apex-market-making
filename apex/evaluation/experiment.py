@@ -126,10 +126,11 @@ def thin(curve: dict[str, list[float]], points: int = 300) -> dict[str, list[flo
 def run(
     config: ApexConfig, scenarios: list[ScenarioConfig], n_seeds: int, checkpoint: Path, output: Path,
     workers: int, extra_policies: dict[str, Path] | None = None, extra_seeds: int = 10,
+    seed_offset: int = 0,
 ) -> dict[str, Any]:  # fmt: skip
     output.mkdir(parents=True, exist_ok=True)
     names = tuple(s.name for s in scenarios)
-    block = seeds("test", n_seeds)
+    block = seeds("test", n_seeds, seed_offset)
     jobs = [
         Job(k, s, seed, config, str(checkpoint), keep_curve=seed == block[0])
         for s in scenarios for k in STRATEGIES for seed in block

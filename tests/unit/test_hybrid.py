@@ -89,3 +89,38 @@ def test_solver_failure_withdraws_instead_of_passing_the_proposal_through(monkey
     decision = controller.decide(make_observation(inventory=0), None)
     assert decision.bid_price is None and decision.ask_price is None
     assert controller.failures == 1
+
+
+@pytest.mark.parametrize("inventory", [-100, 0, 100])
+def test_strict_withdrawal_closes_both_sides_at_any_inventory(inventory):
+    obs = make_observation(inventory)
+    decision = hybrid(Script(None, None), withdrawal="strict").decide(obs, None)
+    assert decision.bid_price is None and decision.ask_price is None
+
+
+def test_withdrawal_binds_even_when_the_policy_has_no_weight():
+    obs = make_observation(inventory=0)
+    decision = hybrid(Script(None, 2.0), withdrawal="strict", tracking_weight=0.0).decide(obs, None)
+    assert decision.bid_price is None and decision.ask_price is not None
+
+
+def test_adding_mode_never_blocks_a_quote_that_shrinks_the_position():
+    long = hybrid(Script(None, None), withdrawal="adding").decide(make_observation(100), None)
+    assert long.bid_price is None and long.ask_price is not None
+    short = hybrid(Script(None, None), withdrawal="adding").decide(make_observation(-100), None)
+    assert short.bid_price is not None and short.ask_price is None
+
+
+def test_soft_mode_reproduces_the_original_flaw():
+    """Version 1 turned 'no bid' into a wide bid."""
+    obs = make_observation(inventory=0)
+    decision = hybrid(Script(None, 2.0), withdrawal="soft", tracking_weight=20.0).decide(obs, None)
+    assert decision.bid_price is not None
+
+
+def test_withdrawal_lasts_one_decision():
+    controller = hybrid(Script(None, None), withdrawal="strict")
+    controller.decide(make_observation(0), None)
+    controller.policy = Script(3.0, 3.0)
+    decision = controller.decide(make_observation(0), None)
+    assert decision.bid_price is not None and decision.ask_price is not None

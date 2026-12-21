@@ -203,6 +203,9 @@ class HybridConfig(_Model):
         20.0, ge=0, description="cents per second lost for a full-scale departure from RL"
     )
     risk_softening: float = Field(0.75, ge=0, le=1, description="tracking weight lost at the limit")
+    withdrawal: Literal["soft", "adding", "strict"] = Field(
+        "strict", description="when the policy's 'no quote' binds: never, if it adds inventory, always"
+    )
 
 
 class RuleConfig(_Model):

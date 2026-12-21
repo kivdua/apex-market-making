@@ -255,7 +255,7 @@
    "stderr": 40.84
   }
  ],
- "hybrid": [
+ "hybrid_v1": [
   {
    "tracking_weight": 2400.0,
    "risk_softening": 0.75,
@@ -363,6 +363,134 @@
    "risk_softening": 0.75,
    "score": 251.11,
    "stderr": 37.81
+  }
+ ],
+ "hybrid": [
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 600.0,
+   "risk_softening": 0.75,
+   "score": 467.12,
+   "stderr": 69.41
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 2400.0,
+   "risk_softening": 1.0,
+   "score": 463.73,
+   "stderr": 61.27
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 600.0,
+   "risk_softening": 1.0,
+   "score": 456.43,
+   "stderr": 62.91
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 600.0,
+   "risk_softening": 0.5,
+   "score": 455.1,
+   "stderr": 51.02
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 9600.0,
+   "risk_softening": 0.5,
+   "score": 452.2,
+   "stderr": 66.49
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 2400.0,
+   "risk_softening": 0.75,
+   "score": 450.89,
+   "stderr": 67.46
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 9600.0,
+   "risk_softening": 0.5,
+   "score": 449.32,
+   "stderr": 47.03
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 9600.0,
+   "risk_softening": 1.0,
+   "score": 448.86,
+   "stderr": 51.97
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 600.0,
+   "risk_softening": 0.5,
+   "score": 446.77,
+   "stderr": 63.45
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 600.0,
+   "risk_softening": 0.75,
+   "score": 445.39,
+   "stderr": 54.78
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 9600.0,
+   "risk_softening": 0.75,
+   "score": 443.82,
+   "stderr": 47.67
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 2400.0,
+   "risk_softening": 1.0,
+   "score": 443.76,
+   "stderr": 57.86
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 2400.0,
+   "risk_softening": 0.5,
+   "score": 443.19,
+   "stderr": 47.1
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 2400.0,
+   "risk_softening": 0.5,
+   "score": 441.88,
+   "stderr": 65.52
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 9600.0,
+   "risk_softening": 1.0,
+   "score": 438.74,
+   "stderr": 67.44
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 600.0,
+   "risk_softening": 1.0,
+   "score": 432.7,
+   "stderr": 52.98
+  },
+  {
+   "withdrawal": "strict",
+   "tracking_weight": 9600.0,
+   "risk_softening": 0.75,
+   "score": 422.02,
+   "stderr": 60.91
+  },
+  {
+   "withdrawal": "adding",
+   "tracking_weight": 2400.0,
+   "risk_softening": 0.75,
+   "score": 420.8,
+   "stderr": 45.47
   }
  ]
 }

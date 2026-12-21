@@ -6,7 +6,7 @@ import pytest
 
 from apex.config import load_scenario
 from apex.environments.market_making import MarketMakingEnv
-from apex.evaluation import experiment, market_study
+from apex.evaluation import experiment, followup, market_study
 from apex.twin.seeds import seeds
 from tests.conftest import small_config
 
@@ -21,7 +21,7 @@ def checkpoint(tmp_path_factory):
 
 
 def test_experiment_writes_consistent_results(checkpoint, tmp_path, monkeypatch):
-    monkeypatch.setattr(experiment, "seeds", lambda _split, n: seeds("calibration", n, 4_000))
+    monkeypatch.setattr(experiment, "seeds", lambda _split, n, _offset=0: seeds("calibration", n, 4_000))
     scenarios = [load_scenario("normal"), load_scenario("extreme_volatility")]
     summary = experiment.run(small_config(), scenarios, 2, checkpoint, tmp_path, workers=2,
                              extra_policies={"again": checkpoint}, extra_seeds=2)  # fmt: skip
@@ -38,6 +38,19 @@ def test_experiment_writes_consistent_results(checkpoint, tmp_path, monkeypatch)
     again = next(r for r in summary["policy_seeds"] if r["strategy"] == "ppo" and r["scenario"] == "normal")
     assert again["metrics"]["pnl"] == main["metrics"]["pnl"]
     assert len(json.loads((tmp_path / "curves.json").read_text())) == 4 * 2
+
+
+def test_followup_compares_both_versions(checkpoint, tmp_path, monkeypatch):
+    for module in (experiment, followup):
+        monkeypatch.setattr(module, "seeds", lambda _split, n, _offset=0: seeds("calibration", n, 4_000))
+    monkeypatch.setattr(followup, "SCENARIOS", ("normal", "price_crash"))
+    followup.run(small_config(), 2, checkpoint, tmp_path, workers=2)
+    saved = json.loads((tmp_path / "followup.json").read_text())
+    assert [t["name"] for t in saved["tests"]] == ["F1", "F2", "F3", "F4"]
+    rows = experiment.read_rows(tmp_path / "followup_runs.csv")
+    assert {(r["strategy"], r["scenario"]) for r in rows} == {
+        ("hybrid_v1", "normal"), ("hybrid_v1", "price_crash"), ("hybrid_v1", "price_jump"),
+        ("hybrid", "price_jump"), ("ppo", "price_jump")}  # fmt: skip
 
 
 def test_market_study_isolates_one_factor():

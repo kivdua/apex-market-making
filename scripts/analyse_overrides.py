@@ -1,6 +1,6 @@
 """Exploratory follow-up: does the MPC overrule a sound proposal during the crash?
 
-Compares the hybrid's final bid with the bid its policy proposed, second by second, in calm
+Studies version 1 of the hybrid.  Compares its final bid with the bid its policy proposed, second by second, in calm
 trading and in the first seconds of the crash.  Writes results/evaluation/override_analysis.json.
 """
 
@@ -22,7 +22,7 @@ WINDOWS = {"calm": (300, 600), "crash": (601, 610)}
 
 def observe(seed: int) -> list[dict]:
     config = load_config()
-    controller = make_controller("hybrid", config)
+    controller = make_controller("hybrid_v1", config)
     controller.reset()
     session = TradingSession(config, load_scenario("price_crash"), seed)
     out = []
