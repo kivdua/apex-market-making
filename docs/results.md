@@ -1,6 +1,6 @@
 # Results of the first evaluation (hybrid version 1)
 
-> A later version fixes the crash failure described here. See [the follow-up on new seeds](results_v2.md). This page is unchanged apart from this note and the update below. To reproduce it, check out commit `c1c24af`.
+> A later version fixes the crash failure described here. See [the follow-up on new seeds](results_v2.md). This page is unchanged apart from this note and the update below. To reproduce it, check out commit `64a6cc0`.
 
 Thirty unseen seeds, six scenarios, four strategies: 720 sessions, plus 240 with policies from two other training seeds. The configuration was committed before the test seeds were run. Raw data: [`results/evaluation/runs.csv`](../results/evaluation/runs.csv). All money is simulated.
 

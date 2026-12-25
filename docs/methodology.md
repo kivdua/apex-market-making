@@ -69,6 +69,6 @@ python scripts/tune.py hybrid
 python -m apex.evaluation.followup
 ```
 
-These commands reproduce version 2. For version 1, check out commit `c1c24af` and run `python -m apex.evaluation.experiment`.
+These commands reproduce version 2. For version 1, check out commit `64a6cc0` and run `python -m apex.evaluation.experiment`.
 
 `manifest.json` in each results folder records the full configuration, seeds, package versions and a hash of the checkpoint. The same seed gives the same simulation bit for bit on one machine. Neural-network training can differ slightly between processors.

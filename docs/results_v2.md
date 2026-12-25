@@ -9,7 +9,7 @@ The [first evaluation](results.md) found that the hybrid kept bidding into a cra
 
 I also considered letting the policy veto only quotes that would *grow* the position. The stricter rule scored best in tuning and in a check with milder shocks (`results/withdrawal_check.json`), both on calibration seeds.
 
-The design, seeds and four tests were [committed](https://github.com/kivdua/apex-market-making/commit/03b98a1) before the run. The jump mirrors the crash upwards, to expose a fix that only helps when prices fall.
+The design, seeds and four tests were [committed](https://github.com/kivdua/apex-market-making/commit/2cd33dd) before the run. The jump mirrors the crash upwards, to expose a fix that only helps when prices fall.
 
 ## Did it work? Yes
 
